@@ -13,21 +13,8 @@ jobs:
 
       - name: Ekstrak project
         run: |
-          echo "Isi repo:"
-          ls -la
-          ZIP=$(find . -name "*.zip" -not -path "./.git/*" | head -n 1)
-          if [ -z "$ZIP" ]; then
-            echo "Tidak ada file zip di repo"; exit 1
-          fi
-          echo "Memakai: $ZIP"
           mkdir proj
-          unzip -q "$ZIP" -d proj
-          # kalau isi zip ada di dalam satu folder, masuk ke folder itu
-          if [ ! -f proj/settings.gradle.kts ]; then
-            SUB=$(dirname "$(find proj -name settings.gradle.kts | head -n 1)")
-            mv "$SUB" proj_real && rm -rf proj && mv proj_real proj
-          fi
-          ls proj
+          unzip -q ruang-ujian-android.zip -d proj
 
       - uses: actions/setup-java@v4
         with:
